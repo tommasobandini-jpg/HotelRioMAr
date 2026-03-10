@@ -1,60 +1,535 @@
 <!DOCTYPE html>
 <html lang="it">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RipassApp | Interactive Learning</title>
-    <!-- Font Moderno -->
-    <link href="https://fonts.googleapis.com" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Hotel Rio Mar - Gestionale</title>
+
+<style>
+
+body{
+font-family:"Georgia",serif;
+margin:0;
+background:#F3EFE8;
+color:#6E6A63;
+}
+
+header{
+text-align:center;
+padding:30px 20px;
+background:white;
+border-bottom:3px solid #C6A56A;
+}
+
+.logo{
+height:120px;
+display:block;
+margin:auto;
+margin-bottom:10px;
+}
+
+header h1{
+margin:0;
+color:#9A7B4F;
+letter-spacing:3px;
+font-size:28px;
+}
+
+nav{
+background:#9A7B4F;
+padding:12px;
+text-align:center;
+}
+
+nav button{
+background:#C6A56A;
+border:none;
+color:white;
+padding:10px 22px;
+margin:5px;
+font-size:15px;
+border-radius:6px;
+cursor:pointer;
+}
+
+nav button.active{
+background:#b8955b;
+}
+
+section{
+display:none;
+max-width:1100px;
+margin:auto;
+padding:30px;
+}
+
+section.active{
+display:block;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:12px;
+border:1px solid #E5DED3;
+margin-bottom:30px;
+}
+
+.card h2{
+margin-top:0;
+color:#9A7B4F;
+border-bottom:2px solid #C6A56A;
+padding-bottom:10px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-weight:bold;
+}
+
+input,textarea{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #DDD;
+border-radius:6px;
+}
+
+button.submit{
+margin-top:25px;
+background:#9A7B4F;
+color:white;
+border:none;
+padding:14px 24px;
+font-size:16px;
+cursor:pointer;
+border-radius:8px;
+}
+
+details{
+margin-top:15px;
+border:1px solid #E5DED3;
+border-radius:8px;
+background:#FAF8F3;
+}
+
+summary{
+padding:16px 20px;
+font-weight:700;
+cursor:pointer;
+color:#9A7B4F;
+}
+
+.camera{
+display:flex;
+align-items:center;
+gap:15px;
+border-top:1px solid #eee;
+padding:14px 20px;
+}
+
+.numero{
+width:140px;
+color:#9A7B4F;
+}
+
+.ospiti{
+flex:1;
+font-size:14px;
+font-style:italic;
+}
+
+.occupata-checkbox{
+width:22px;
+height:22px;
+accent-color:#9A7B4F;
+}
+
+#listaOspiti .scheda-ospite{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+flex-wrap:wrap;
+border:1px solid #E5DED3;
+padding:10px;
+margin-bottom:10px;
+border-radius:8px;
+background:#FAF8F3;
+}
+
+</style>
 </head>
+
 <body>
 
-    <div class="background-blobs"></div>
+<header>
+<img src="logo-riomar.png" class="logo">
+<h1>Grand Hotel Rio Mar</h1>
+</header>
 
-    <header>
-        <h1>Ripass<span>App</span></h1>
-        <p>Tocca una card per mettere alla prova la tua memoria</p>
-    </header>
+<nav>
+<button class="active" onclick="mostraPagina('dashboard',this)">Dashboard</button>
+<button onclick="mostraPagina('checkin',this)">Check-in Cliente</button>
+<button onclick="mostraPagina('camere',this)">Gestione Camere</button>
+<button onclick="mostraPagina('ospiti',this)">Lista Ospiti</button>
+</nav>
 
-    <main class="container">
-        <!-- Card 1 -->
-        <div class="card" onclick="this.classList.toggle('flipped')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="icon">❓</div>
-                    <h3>Domanda</h3>
-                    <p>Qual è la differenza tra "margin" e "padding" in CSS?</p>
-                </div>
-                <div class="card-back">
-                    <div class="icon">💡</div>
-                    <h3>Risposta</h3>
-                    <p>Il <b>margin</b> crea spazio attorno all'elemento; il <b>padding</b> crea spazio all'interno del bordo dell'elemento.</p>
-                </div>
-            </div>
-        </div>
+<section id="dashboard" class="active">
+<div class="card">
+<h2>Dashboard Hotel</h2>
+<p>Camere occupate: <span id="occ"></span></p>
+<p>Camere libere: <span id="lib"></span></p>
+<p>Incasso totale: €<span id="incasso"></span></p>
+</div>
+</section>
 
-        <!-- Card 2 -->
-        <div class="card" onclick="this.classList.toggle('flipped')">
-            <div class="card-inner">
-                <div class="card-front">
-                    <div class="icon">❓</div>
-                    <h3>Domanda</h3>
-                    <p>Cosa significa l'acronimo DOM?</p>
-                </div>
-                <div class="card-back">
-                    <div class="icon">💡</div>
-                    <h3>Risposta</h3>
-                    <p><b>Document Object Model</b>: è una rappresentazione gerarchica degli elementi di una pagina web.</p>
-                </div>
-            </div>
-        </div>
-    </main>
+<section id="checkin">
+<div class="card">
 
-    <footer>
-        <p>Creato con ❤️ per il ripasso mobile</p>
-        <p><small>Licenza Creative Commons BY-NC 2026</small></p>
-    </footer>
+<h2>Registrazione Cliente</h2>
+
+<form id="checkinForm">
+
+<label>Nome</label>
+<input type="text" id="nome" required>
+
+<label>Cognome</label>
+<input type="text" id="cognome" required>
+
+<label>Codice fiscale</label>
+<input type="text" id="cf" required>
+
+<label>Numero Camera</label>
+<input type="number" id="camera" required>
+
+<label>Data arrivo</label>
+<input type="date" id="arrivo" required>
+
+<label>Data partenza</label>
+<input type="date" id="partenza" required>
+
+<label>Esigenze</label>
+<textarea id="esigenze"></textarea>
+
+<button class="submit">Registra Cliente</button>
+
+</form>
+
+</div>
+</section>
+
+<section id="camere">
+<div class="card">
+<h2>Gestione Camere</h2>
+<div id="contenitore"></div>
+</div>
+</section>
+
+<section id="ospiti">
+<div class="card">
+
+<h2>Lista ospiti presenti</h2>
+
+<input type="text" id="guestSearch" placeholder="Cerca ospite...">
+
+<div id="listaOspiti"></div>
+
+</div>
+</section>
+
+<script>
+
+const camere={};
+
+const categorie=[
+{name:"Camere singole primo piano (100-170)",start:100,end:170,capienza:1,prezzo:280},
+{name:"Camere matrimoniali secondo piano (200-270)",start:200,end:270,capienza:3,prezzo:420},
+{name:"Camere matrimoniali premium terzo piano (300-320)",start:300,end:320,capienza:3,prezzo:520},
+{name:"Camere famiglia terzo piano (321-355)",start:321,end:355,capienza:5,prezzo:650},
+{name:"Camere famiglia premium quarto piano (400-430)",start:400,end:430,capienza:5,prezzo:780},
+{name:"Junior suite quarto piano (431-445)",start:431,end:445,capienza:4,prezzo:950},
+{name:"Luxury suite quinto piano (500)",start:500,end:500,capienza:4,prezzo:1500}
+];
+
+function caricaDati(){
+
+let dati=localStorage.getItem("hotelCamere");
+
+if(dati){
+Object.assign(camere,JSON.parse(dati));
+}else{
+
+categorie.forEach(cat=>{
+for(let i=cat.start;i<=cat.end;i++){
+
+camere[i]={
+occupata:false,
+lista:[],
+capienza:cat.capienza,
+prezzo:cat.prezzo
+};
+
+}
+});
+
+}
+
+}
+
+function salvaDati(){
+localStorage.setItem("hotelCamere",JSON.stringify(camere));
+}
+
+function creaSezioni(){
+
+const contenitore=document.getElementById("contenitore");
+contenitore.innerHTML="";
+
+categorie.forEach(cat=>{
+
+const details=document.createElement("details");
+const summary=document.createElement("summary");
+
+summary.textContent=cat.name+" - €"+cat.prezzo+" / notte";
+
+details.appendChild(summary);
+
+for(let i=cat.start;i<=cat.end;i++){
+
+const div=document.createElement("div");
+div.className="camera";
+
+const numero=document.createElement("div");
+numero.className="numero";
+numero.textContent="Camera "+i;
+
+const checkbox=document.createElement("input");
+checkbox.type="checkbox";
+checkbox.className="occupata-checkbox";
+checkbox.checked=camere[i].occupata;
+
+const ospiti=document.createElement("div");
+ospiti.className="ospiti";
+
+ospiti.textContent=
+camere[i].lista.length
+?camere[i].lista.map(o=>o.nome+" "+o.cognome).join(", ")
+:"Libera";
+
+div.appendChild(numero);
+div.appendChild(checkbox);
+div.appendChild(ospiti);
+
+details.appendChild(div);
+
+checkbox.addEventListener("change",()=>{
+
+if(!checkbox.checked){
+
+camere[i].occupata=false;
+camere[i].lista=[];
+ospiti.textContent="Libera";
+
+}else{
+
+if(camere[i].lista.length===0){
+alert("Devi registrare prima un ospite");
+checkbox.checked=false;
+return;
+}
+
+camere[i].occupata=true;
+
+}
+
+salvaDati();
+aggiornaDashboard();
+aggiornaListaOspiti();
+
+});
+
+camere[i].checkbox=checkbox;
+camere[i].ospitiDiv=ospiti;
+
+}
+
+contenitore.appendChild(details);
+
+});
+
+}
+
+function aggiornaDashboard(){
+
+let occupate=0;
+let libere=0;
+let incasso=0;
+
+for(const c in camere){
+
+if(camere[c].occupata) occupate++;
+else libere++;
+
+camere[c].lista.forEach(o=>{
+incasso+=o.prezzoTotale||0;
+});
+
+}
+
+document.getElementById("occ").textContent=occupate;
+document.getElementById("lib").textContent=libere;
+document.getElementById("incasso").textContent=incasso;
+
+}
+
+function mostraPagina(id,btn){
+
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+
+if(id==="ospiti") aggiornaListaOspiti();
+if(id==="dashboard") aggiornaDashboard();
+
+}
+
+document.getElementById("checkinForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const nome=document.getElementById("nome").value;
+const cognome=document.getElementById("cognome").value;
+const cf=document.getElementById("cf").value;
+const camera=parseInt(document.getElementById("camera").value);
+const arrivo=document.getElementById("arrivo").value;
+const partenza=document.getElementById("partenza").value;
+const esigenze=document.getElementById("esigenze").value;
+
+if(!camere[camera]){
+alert("Camera inesistente");
+return;
+}
+
+const stanza=camere[camera];
+
+if(stanza.lista.length>=stanza.capienza){
+alert("Capienza massima raggiunta");
+return;
+}
+
+const d1=new Date(arrivo);
+const d2=new Date(partenza);
+
+const notti=Math.ceil((d2-d1)/(1000*60*60*24));
+
+if(notti<=0){
+alert("Date non valide");
+return;
+}
+
+const prezzoTotale=notti*stanza.prezzo;
+
+const ospite={
+nome,
+cognome,
+cf,
+camera,
+arrivo,
+partenza,
+notti,
+prezzoTotale,
+esigenze
+};
+
+stanza.lista.push(ospite);
+stanza.occupata=true;
+
+stanza.checkbox.checked=true;
+stanza.ospitiDiv.textContent=stanza.lista.map(o=>o.nome+" "+o.cognome).join(", ");
+
+salvaDati();
+aggiornaDashboard();
+aggiornaListaOspiti();
+
+this.reset();
+
+});
+
+function aggiornaListaOspiti(){
+
+const lista=document.getElementById("listaOspiti");
+lista.innerHTML="";
+
+for(const num in camere){
+
+camere[num].lista.forEach((ospite,index)=>{
+
+const div=document.createElement("div");
+div.className="scheda-ospite";
+
+div.innerHTML=`
+<div>
+<b>${ospite.nome} ${ospite.cognome}</b><br>
+Codice Fiscale: ${ospite.cf}<br>
+Camera: ${ospite.camera}<br>
+Arrivo: ${ospite.arrivo}<br>
+Partenza: ${ospite.partenza}<br>
+Notti: ${ospite.notti}<br>
+Totale soggiorno: €${ospite.prezzoTotale}<br>
+Esigenze: ${ospite.esigenze || "Nessuna"}
+</div>
+<button class="submit" onclick="checkout(${num},${index})">Check-out</button>
+`;
+
+lista.appendChild(div);
+
+});
+
+}
+
+}
+
+function checkout(camera,index){
+
+camere[camera].lista.splice(index,1);
+
+if(camere[camera].lista.length===0){
+
+camere[camera].occupata=false;
+camere[camera].checkbox.checked=false;
+camere[camera].ospitiDiv.textContent="Libera";
+
+}else{
+
+camere[camera].ospitiDiv.textContent=camere[camera].lista.map(o=>o.nome+" "+o.cognome).join(", ");
+
+}
+
+salvaDati();
+aggiornaDashboard();
+aggiornaListaOspiti();
+
+}
+
+document.getElementById("guestSearch").addEventListener("input",function(){
+
+const v=this.value.toLowerCase();
+
+document.querySelectorAll("#listaOspiti .scheda-ospite").forEach(d=>{
+d.style.display=d.innerText.toLowerCase().includes(v)?"flex":"none";
+});
+
+});
+
+caricaDati();
+creaSezioni();
+aggiornaDashboard();
+
+</script>
 
 </body>
 </html>
