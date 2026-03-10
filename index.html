@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RipassApp | Interactive Learning</title>
+    <!-- Font Moderno -->
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-blobs"></div>
+
+    <header>
+        <h1>Ripass<span>App</span></h1>
+        <p>Tocca una card per mettere alla prova la tua memoria</p>
+    </header>
+
+    <main class="container">
+        <!-- Card 1 -->
+        <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon">❓</div>
+                    <h3>Domanda</h3>
+                    <p>Qual è la differenza tra "margin" e "padding" in CSS?</p>
+                </div>
+                <div class="card-back">
+                    <div class="icon">💡</div>
+                    <h3>Risposta</h3>
+                    <p>Il <b>margin</b> crea spazio attorno all'elemento; il <b>padding</b> crea spazio all'interno del bordo dell'elemento.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card" onclick="this.classList.toggle('flipped')">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon">❓</div>
+                    <h3>Domanda</h3>
+                    <p>Cosa significa l'acronimo DOM?</p>
+                </div>
+                <div class="card-back">
+                    <div class="icon">💡</div>
+                    <h3>Risposta</h3>
+                    <p><b>Document Object Model</b>: è una rappresentazione gerarchica degli elementi di una pagina web.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>Creato con ❤️ per il ripasso mobile</p>
+        <p><small>Licenza Creative Commons BY-NC 2026</small></p>
+    </footer>
+
+</body>
+</html>
